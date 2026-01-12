@@ -12,7 +12,8 @@
       "attrs": { "i2cAddress": "0x3c" }
     },
     { "type": "wokwi-ky-040", "id": "encoder1", "top": 40.1, "left": -106.4, "attrs": {} },
-    { "type": "wokwi-microsd-card", "id": "sd1", "top": 144.23, "left": 96.07, "attrs": {} }
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 144.23, "left": 96.07, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -91.6, "left": 41.5, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -31,7 +32,10 @@
     [ "sd1:DO", "esp:5", "green", [ "h38.4", "v-95.89" ] ],
     [ "sd1:SCK", "esp:4", "green", [ "h76.8", "v-86.41", "h0", "v-19.2" ] ],
     [ "sd1:VCC", "esp:5V.1", "red", [ "h38.4", "v38.54", "h-153.6", "v-134.4" ] ],
-    [ "sd1:GND", "esp:GND.6", "black", [ "h19.2", "v-57.49" ] ]
+    [ "sd1:GND", "esp:GND.6", "black", [ "h19.2", "v-57.49" ] ],
+    [ "sw1:1", "esp:GND.1", "green", [ "v0" ] ],
+    [ "sw1:2", "esp:10", "green", [ "v0" ] ],
+    [ "sw1:3", "esp:5V.1", "red", [ "v0" ] ]
   ],
   "dependencies": {}
 }

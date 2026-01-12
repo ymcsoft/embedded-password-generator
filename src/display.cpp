@@ -1,0 +1,50 @@
+//
+// Created by Yuri Moiseyenko on 2026-01-11.
+//
+
+#include "display.h"
+
+#define SCREEN_WIDTH 128 // OLED display width, in pixels
+#define SCREEN_HEIGHT 32 // OLED display height, in pixels
+#define OLED_RESET     -1 // Reset pin # (or -1 if sharing Arduino reset pin)
+#define SCREEN_ADDRESS 0x3C ///< See datasheet for Address; 0x3D for 128x64, 0x3C for 128x32
+
+
+Display::Display() {
+    display = new Adafruit_SSD1306(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+}
+
+Display::~Display() {
+    delete display;
+}
+
+void Display::begin() {
+    if(!display->begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+        printf("SSD1306 allocation failed\n");
+        for(;;) {}
+    }
+    display->clearDisplay();
+    display->display();
+}
+
+void Display::clear() {
+    display->clearDisplay();
+}
+
+void Display::printMessage(const char* message) {
+    display->setTextSize(1); // Draw 2X-scale text
+    display->setTextColor(SSD1306_WHITE);
+    display->setCursor(0, 0);
+    display->println(F(message));
+}
+
+void Display::printMessage(long message) {
+    display->setTextSize(1); // Draw 2X-scale text
+    display->setTextColor(SSD1306_WHITE);
+    display->setCursor(0, 0);
+    display->println(message);
+}
+
+void Display::show() {
+    display->display();
+}
