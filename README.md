@@ -1,5 +1,5 @@
 # Password Generator
-This is a simple password generator script written in Python. It allows you to create strong, random passwords based on your specified criteria.
+This is a simple password generator program written for an ESP32-C3 chipset. It allows you to create strong, random passwords based on your specified criteria.
 ## Features
 - Customizable password length
 - Option to include uppercase letters, lowercase letters, digits, and special characters
