@@ -2,6 +2,7 @@
 // Created by Yuri Moiseyenko on 2025-12-18.
 //
 #include <gtest/gtest.h>
+#include <gmock/gmock.h>
 // uncomment line below if you plan to use GMock
 // #include <gmock/gmock.h>
 
@@ -17,9 +18,9 @@ void setup()
     // default value is test_speed=115200
     Serial.begin(115200);
 
-    ::testing::InitGoogleTest();
+    //::testing::InitGoogleTest();
     // if you plan to use GMock, replace the line above with
-    // ::testing::InitGoogleMock();
+    ::testing::InitGoogleMock();
 }
 
 void loop()
@@ -35,9 +36,9 @@ void loop()
 #else
 int main(int argc, char **argv)
 {
-    ::testing::InitGoogleTest(&argc, argv);
+    //::testing::InitGoogleTest(&argc, argv);
     // if you plan to use GMock, replace the line above with
-    // ::testing::InitGoogleMock(&argc, argv);
+    ::testing::InitGoogleMock(&argc, argv);
 
     if (RUN_ALL_TESTS())
         ;

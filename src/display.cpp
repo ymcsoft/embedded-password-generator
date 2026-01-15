@@ -14,6 +14,9 @@ Display::Display() {
     display = new Adafruit_SSD1306(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 }
 
+Display::Display(Adafruit_SSD1306* display) : display(display) {
+}
+
 Display::~Display() {
     delete display;
 }

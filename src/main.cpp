@@ -41,8 +41,12 @@ bool initSD();
 
 
 void setup() {
-  // put your setup code here, to run once:
+  // Initialize program settings
   Serial.begin(9600);
+  // ESP32-C3 Super Mini is configured with the following I2C pins
+  //    SDA (8)
+  //    SCL (9)
+  //Wire.begin(8,9);
   delay(1500);
   printf("%s\n", str);
   display.begin();

@@ -12,12 +12,13 @@
 class Display {
 	public:
         Display();
+		Display(Adafruit_SSD1306* display);
 		virtual ~Display();
-        void begin();
-        void clear();
-        void printMessage(const char* message);
-		void printMessage(long message);
-        void show();
+        virtual void begin();
+        virtual void clear();
+        virtual void printMessage(const char* message);
+		virtual void printMessage(long message);
+        virtual void show();
 	private:
         // Add private members for display handling
 		Adafruit_SSD1306* display;
