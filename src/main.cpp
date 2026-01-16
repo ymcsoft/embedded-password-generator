@@ -33,7 +33,7 @@ int miso = 5;
 int mosi = 6;
 int cs = 7;
 
-const char* str = "Push button to start";
+char* str = nullptr;
 
 void buttonRotate(long rotaryValue);
 void buttonDown(long duration);
@@ -43,12 +43,11 @@ bool initSD();
 void setup() {
   // Initialize program settings
   Serial.begin(9600);
+  delay(1500);// pause for 1.5 sec to initialize serial interface
   // ESP32-C3 Super Mini is configured with the following I2C pins
   //    SDA (8)
   //    SCL (9)
   //Wire.begin(8,9);
-  delay(1500);
-  printf("%s\n", str);
   display.begin();
   display.show();
   printf("display initialized\n");
@@ -76,7 +75,7 @@ void loop() {
 }
 
 void showPassword() {
-  str = readFile(SD, "/password.txt");
+  str = readFile(SD, "/password.txt", str);
   if(str != nullptr) {
     printf("%s\n", str);
     display.clear();
@@ -130,10 +129,10 @@ void buttonDown(long duration) {
   if (digitalRead(READ_PIN) == HIGH) {
     showPassword();
   } else {
-    str = generateRandomString(lastEncodedValue, true, true, true, true);
+    const char* password = generateRandomString(lastEncodedValue, true, true, true, true);
     display.clear();
-    display.printMessage(str);
+    display.printMessage(password);
     display.show();
-    writeFile(SD, "/password.txt", str);
+    writeFile(SD, "/password.txt", password);
   }
 }

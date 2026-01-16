@@ -5,10 +5,10 @@
 #ifndef EMBEDDED_PASSWORD_GENERATOR_FILEUTIL_H
 #define EMBEDDED_PASSWORD_GENERATOR_FILEUTIL_H
 #include "FS.h"
-//char* readFile(fs::FS &fs, const char *path);
+//char* readFile(fs::FS &fs, const char *path, char* buffer);
 //void writeFile(fs::FS &fs, const char *path, const char *message);
 
-char* readFile(fs::FS &fs, const char *path) {
+char* readFile(fs::FS &fs, const char *path, char* buffer) {
     printf("Reading file: %s\n", path);
 
     File file = fs.open(path);
@@ -21,9 +21,10 @@ char* readFile(fs::FS &fs, const char *path) {
     // convert stream to char* for display
     // Get the file size (Stream::available() also works for total size at start)
     size_t fileSize = file.size();
-
+    //deallocate memory first so it does not leak it.
+    if(buffer != nullptr) free(buffer);
     // Dynamically allocate memory for the file content PLUS a null terminator
-    char* buffer = (char*)malloc(fileSize + 1);
+    buffer = (char*)malloc(fileSize + 1);
 
     if (!buffer) {
         printf("Memory allocation failed (malloc)\n");
