@@ -20,6 +20,7 @@ class Display {
 		virtual void printMessage(long message);
         virtual void show();
 	private:
+        void format();
         // Add private members for display handling
 		Adafruit_SSD1306* display;
 };
