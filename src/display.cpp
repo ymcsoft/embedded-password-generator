@@ -35,19 +35,21 @@ void Display::clear() {
 }
 
 void Display::printMessage(const char* message) {
-    display->setTextSize(1); // Draw 2X-scale text
-    display->setTextColor(SSD1306_WHITE);
-    display->setCursor(0, 0);
+    format();
     display->println(F(message));
 }
 
 void Display::printMessage(long message) {
-    display->setTextSize(1); // Draw 2X-scale text
-    display->setTextColor(SSD1306_WHITE);
-    display->setCursor(0, 0);
+    format();
     display->println(message);
 }
 
 void Display::show() {
     display->display();
+}
+
+void Display::format() {
+    display->setTextSize(2); // Draw 2X-scale text
+    display->setTextColor(SSD1306_WHITE);
+    display->setCursor(0, 0);
 }
