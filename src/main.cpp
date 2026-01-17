@@ -35,20 +35,24 @@ int cs = 7;
 
 char* str = nullptr;
 
+bool sdInitialized = false;
+
 void buttonRotate(long rotaryValue);
 void buttonDown(long duration);
 bool initSD();
-
+void showPassword();
 
 void setup() {
   // Initialize program settings
   Serial.begin(9600);
   delay(1500);// pause for 1.5 sec to initialize serial interface
+  printf("Starting ESP32-C3\n");
   // ESP32-C3 Super Mini is configured with the following I2C pins
   //    SDA (8)
   //    SCL (9)
   //Wire.begin(8,9);
   display.begin();
+  display.printMessage("Welcome");
   display.show();
   printf("display initialized\n");
   delay(2000); // Pause for 2 seconds
@@ -62,10 +66,12 @@ void setup() {
   rotaryEncoder.setEncoderValue(0);
 	rotaryEncoder.begin();
   printf("rotary encoder initialized\n");
-  if (initSD()) {;
-    printf("SD initialization failed\n");
-  } else {
+  sdInitialized = initSD();
+  if (sdInitialized) {
     printf("SD initialized successfully\n");
+    showPassword();
+  } else {
+    printf("SD initialization failed\n");
   }
   pinMode(READ_PIN, INPUT);
 }
@@ -88,13 +94,13 @@ bool initSD() {
   SPI.begin(sck, miso, mosi, cs);
   if (!SD.begin(cs)) {
     printf("Card Mount Failed\n");
-    return true;
+    return false;
   }
   uint8_t cardType = SD.cardType();
 
   if (cardType == CARD_NONE) {
     printf("No SD card attached!\n");
-    return true;
+    return false;
   }
   else {
     printf("SD card initialized. ");
@@ -111,9 +117,8 @@ bool initSD() {
 
     uint64_t cardSize = SD.cardSize() / (1024 * 1024);
     printf("SD Card Size: %lluMB\n", cardSize);
-    showPassword();
   }
-  return false;
+  return true;
 }
 
 void buttonRotate(long rotaryValue) {
@@ -127,12 +132,20 @@ void buttonRotate(long rotaryValue) {
 void buttonDown(long duration) {
   printf("Button down");
   if (digitalRead(READ_PIN) == HIGH) {
-    showPassword();
+    if(sdInitialized) {
+      showPassword();
+    } else {
+      printf("Unable to read password from a file: SD is not present.\n");
+    }
   } else {
     const char* password = generateRandomString(lastEncodedValue, true, true, true, true);
     display.clear();
     display.printMessage(password);
     display.show();
-    writeFile(SD, "/password.txt", password);
+    if(sdInitialized) {
+      writeFile(SD, "/password.txt", password);
+    } else {
+      printf("Unable to write password to a file: SD is not present.\n");
+    }
   }
 }
