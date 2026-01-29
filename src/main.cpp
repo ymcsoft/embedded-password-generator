@@ -93,13 +93,13 @@ void showPassword() {
 bool initSD() {
   SPI.begin(sck, miso, mosi, cs);
   if (!SD.begin(cs)) {
-    printf("Card Mount Failed\n");
+    display.showWarning("Card Mount Failed");
     return false;
   }
   uint8_t cardType = SD.cardType();
 
   if (cardType == CARD_NONE) {
-    printf("No SD card attached!\n");
+    display.showWarning("No SD card attached!");
     return false;
   }
   else {
@@ -135,7 +135,7 @@ void buttonDown(long duration) {
     if(sdInitialized) {
       showPassword();
     } else {
-      printf("Unable to read password from a file: SD is not present.\n");
+      display.showWarning("SD not present");
     }
   } else {
     const char* password = generateRandomString(lastEncodedValue, true, true, true, true);
@@ -143,6 +143,8 @@ void buttonDown(long duration) {
     display.printMessage(password);
     display.show();
     if(sdInitialized) {
+      writeFile(SD, "/password.txt", password);
+    } else if((sdInitialized = initSD()) == true){
       writeFile(SD, "/password.txt", password);
     } else {
       printf("Unable to write password to a file: SD is not present.\n");

@@ -53,3 +53,17 @@ void Display::format() {
     display->setTextColor(SSD1306_WHITE);
     display->setCursor(0, 0);
 }
+
+void Display::showWarning(const char* message) const {
+    // Clear the display
+    display->clearDisplay();
+    // Set text size and color
+    display->setTextSize(1);
+    display->setTextColor(SSD1306_WHITE);
+    display->setCursor(0, 0);
+    // Print warning message
+    display->println(F("WARNING:"));
+    display->println(F(message));
+    // Update the display
+    display->display();
+}

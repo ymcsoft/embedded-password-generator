@@ -19,11 +19,13 @@ class Display {
         virtual void printMessage(const char* message);
 		virtual void printMessage(long message);
         virtual void show();
+        virtual void showWarning(const char* message) const;
 	private:
         void format();
         // Add private members for display handling
 		Adafruit_SSD1306* display;
 };
+ 
 
 
 #endif //EMBEDDED_PASSWORD_GENERATOR_DISPLAY_H

@@ -39,3 +39,18 @@ TEST(DisplayTest, PrintMessage) {
     display.show();
 }
 
+TEST(DisplayTest, ShowWarningDisplaysMessage) {
+    const char* warningMessage = "Test Warning!";
+
+    // Set expectations
+    EXPECT_CALL(mockDisplay, clearDisplay());
+    EXPECT_CALL(mockDisplay, setTextSize(1));
+    EXPECT_CALL(mockDisplay, setTextColor(SSD1306_WHITE));
+    EXPECT_CALL(mockDisplay, setCursor(0, 0));
+    EXPECT_CALL(mockDisplay, println(F(warningMessage)));
+    EXPECT_CALL(mockDisplay, display());
+
+    // Call the function you want to test
+    Display display(&mockDisplay);
+    display.showWarning(warningMessage);
+}
