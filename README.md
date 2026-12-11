@@ -33,7 +33,8 @@ This is a simple password generator program written for an ESP32-C3 chipset. It 
     ```bash
     pio run --target upload -e esp32c3
     ```
-    
+## Layout
+![diagram.png](diagram.png)
 ## Usage
 1. Insert an SD card into the microcontroller's SD card slot.
 2. Power on your microcontroller.
