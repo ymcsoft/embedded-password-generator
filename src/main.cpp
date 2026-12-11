@@ -105,14 +105,20 @@ bool initSD() {
   else {
     printf("SD card initialized. ");
     printf("SD Card Type: ");
-    if (cardType == CARD_MMC) {
+    switch (cardType)
+    {
+    case CARD_MMC:
       printf("MMC\n");
-    } else if (cardType == CARD_SD) {
+      break;
+    case CARD_SD:
       printf("SDSC\n");
-    } else if (cardType == CARD_SDHC) {
+      break;
+    case CARD_SDHC:
       printf("SDHC\n");
-    } else {
+      break;
+    default:
       printf("UNKNOWN\n");
+      break;
     }
 
     uint64_t cardSize = SD.cardSize() / (1024 * 1024);
